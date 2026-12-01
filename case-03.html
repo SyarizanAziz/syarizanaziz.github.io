@@ -273,7 +273,7 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
 <style>
 .to-top { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 46px; height: 46px; border-radius: 50%; border: 0; background: #1F3A5F; color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 8px 22px -8px rgba(15,30,51,.55); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s, transform .25s, background .2s; z-index: 50; }
 .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
-.to-top:hover { background: #F26B1D; }
+.to-top:hover, :root .to-top.show:hover, :root:not([data-theme="light"]) .to-top.show:hover { background: #F26B1D; }
 .to-top:focus-visible { outline: 2px solid #F26B1D; outline-offset: 3px; }
 .to-top svg { width: 20px; height: 20px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .to-top { background: #2E6DA4; } }
