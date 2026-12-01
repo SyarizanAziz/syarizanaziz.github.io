@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WXM2FRKY0Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WXM2FRKY0Z');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Document Approval SOP</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Document Approval SOP | Syarizan Aziz">
+<meta property="og:description" content="A step-by-step guide I wrote so marketers could request, route and track document approvals in Adobe Workfront.">
+<meta property="og:url" content="https://syarizanaziz.github.io/case-03.html">
+<meta property="og:image" content="https://syarizanaziz.github.io/og-case-03.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: single reading column, case-study sections, one wide Fusion-style scenario diagram */
+:root {
+  --bg: #F6F8FB;
+  --surface: #FFFFFF;
+  --ink: #14243A;
+  --muted: #56657A;
+  --line: #D8E0EA;
+  --navy: #1F3A5F;
+  --accent: #2E6DA4;
+  --accent-soft: #E3EDF7;
+  --wf: #F26B1D;        /* Workfront-ish orange for module bubbles */
+  --wf-soft: #FDEBDD;
+  --ok: #1E7B4F;
+  --ok-soft: #E2F3EA;
+  --warn: #B4471F;
+  --warn-soft: #FBE7DF;
+  --canvas: #0F1E33; --canvas-ink: #EAF1FA; --canvas-muted: #8FA3BD; --canvas-dot: #23395A; --live: #33C27F;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1622; --surface: #152132; --ink: #E6EDF6; --muted: #9AABC0; --line: #263649;
+    --navy: #9CC2EA; --accent: #6FA8DC; --accent-soft: #1B2D44;
+    --wf: #FF8A4C; --wf-soft: #3A2418; --ok: #5CC795; --ok-soft: #15301F; --warn: #F08A64; --warn-soft: #3A1E15;
+    --canvas: #08111F; --canvas-ink: #EAF1FA; --canvas-muted: #8FA3BD; --canvas-dot: #1A2B45; --live: #46D392;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --canvas: #08111F; --canvas-ink: #EAF1FA; --canvas-muted: #8FA3BD; --canvas-dot: #1A2B45; --live: #46D392;
+  --bg: #0E1622; --surface: #152132; --ink: #E6EDF6; --muted: #9AABC0; --line: #263649;
+  --navy: #9CC2EA; --accent: #6FA8DC; --accent-soft: #1B2D44;
+  --wf: #FF8A4C; --wf-soft: #3A2418; --ok: #5CC795; --ok-soft: #15301F; --warn: #F08A64; --warn-soft: #3A1E15;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
+.back { font-size: .9rem; font-weight: 600; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+}
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.inner { max-width: 860px; margin: 0 auto; }
+.wrap > .inner { padding-block: 64px; display: grid; gap: 64px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; color: var(--ink); }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* top bar */
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.me { display: flex; flex-direction: column; }
+.me b { font-size: 1.05rem; letter-spacing: .01em; }
+.me span { color: var(--muted); font-size: .9rem; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .9rem; color: var(--muted); }
+.links code { font-family: var(--font-mono); font-size: .82rem; color: var(--ink); user-select: all; }
+
+/* hero */
+.hero { display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--wf); font-weight: 600; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; font-weight: 800; color: var(--navy); }
+.lede { font-size: 1.15rem; color: var(--muted); }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 8px; }
+.meta div { background: var(--surface); padding: 14px 16px; display: grid; gap: 2px; min-width: 0; }
+.meta dt { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.meta dd { margin: 0; font-weight: 600; font-size: .95rem; }
+.stats { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 4px; }
+.stat { display: grid; }
+.stat b { font-size: 2rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat span { font-size: .85rem; color: var(--muted); }
+
+/* sections */
+section { display: grid; gap: 16px; }
+section > h2 { font-size: 1.45rem; font-weight: 700; display: flex; align-items: baseline; gap: 12px; }
+section > h2 small { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); font-weight: 400; }
+
+/* before / after */
+.ba { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.ba > div { padding: 18px 20px; border-radius: 10px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.ba .before { background: var(--warn-soft); }
+.ba .after { background: var(--ok-soft); }
+.ba h3 { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+.ba .before h3 { color: var(--warn); }
+.ba .after h3 { color: var(--ok); }
+.ba ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+
+/* scenarios list */
+.scen { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.scen article { display: grid; grid-template-columns: 2.4rem 1fr auto; gap: 4px 14px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.bubble { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--wf-soft); color: var(--wf); display: grid; place-items: center; font-family: var(--font-mono); font-weight: 600; font-size: .85rem; }
+.scen h3 { font-size: 1.02rem; font-weight: 700; }
+.scen p { grid-column: 2 / 4; color: var(--muted); font-size: .95rem; }
+.pill { font-size: .72rem; font-weight: 600; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+.pill.live { background: var(--ok-soft); color: var(--ok); }
+.pill.retired { background: var(--line); color: var(--muted); }
+
+/* diagram */
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; overflow-x: auto; }
+.diagram svg { display: block; min-width: 760px; width: 100%; height: auto; }
+.diagram svg text { font-family: var(--font-body); }
+.cap { font-size: .85rem; color: var(--muted); }
+
+/* decisions */
+.dec { display: grid; gap: 14px; }
+.dec article { display: grid; gap: 6px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.dec h3 { font-size: 1.02rem; }
+.dec code, .mono { font-family: var(--font-mono); font-size: .85em; background: var(--accent-soft); color: var(--navy); padding: 1px 6px; border-radius: 4px; }
+
+/* mapping sample */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; min-width: 520px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.id { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); }
+
+.note { font-size: .85rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 12px; }
+footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 520px) {
+  .scen article { grid-template-columns: 2.4rem 1fr; }
+  .scen .pill { grid-column: 2; justify-self: start; }
+  .scen p { grid-column: 1 / -1; }
+}
+
+/* ---- canvas hero ---- */
+.hero-band { background-color: var(--canvas); color: var(--canvas-ink); background-image: radial-gradient(var(--canvas-dot) 1.2px, transparent 1.3px); background-size: 22px 22px; padding-block: 24px 72px; }
+.hero-band .inner { display: grid; gap: 22px; }
+.hero-band .top { color: var(--canvas-muted); }
+.hero-band .me span { color: var(--canvas-muted); }
+.hero-band .back { color: var(--canvas-ink); }
+.hero-band .links { color: var(--canvas-muted); }
+.hero-band .links code { color: var(--canvas-ink); }
+.hero-band .links a { color: var(--canvas-ink); }
+.hero-band .eyebrow { color: var(--wf); margin-top: 28px; }
+.hero-band h1 { color: var(--canvas-ink); font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.02; font-weight: 800; }
+.hero-band h1 em { font-style: normal; color: var(--wf); }
+.hero-band .lede { color: var(--canvas-muted); }
+.hero-band .meta { background: var(--canvas-dot); border-color: var(--canvas-dot); }
+.hero-band .meta div { background: rgba(255,255,255,.03); }
+.hero-band .meta dt { color: var(--canvas-muted); }
+.hero-band .meta dd { color: var(--canvas-ink); }
+.strip { margin-top: -36px; position: relative; }
+.strip .stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 12px 30px -18px rgba(15,30,51,.45); margin: 0 auto; }
+.strip .stat { padding: 18px 20px; border-right: 1px solid var(--line); min-width: 0; }
+.strip .stat:last-child { border-right: 0; }
+.strip .stat b { font-family: var(--font-display); font-size: 2.2rem; color: var(--navy); }
+section > h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 800; }
+.diagram { background-color: var(--canvas); background-image: radial-gradient(var(--canvas-dot) 1.2px, transparent 1.3px); background-size: 20px 20px; border: 0; border-radius: 16px; padding: 20px; }
+.diagram .lbl { fill: var(--canvas-ink); font-weight: 700; font-size: 13px; }
+.diagram .sub { fill: var(--canvas-muted); font-size: 11px; }
+.diagram .wire { fill: none; stroke: var(--canvas-muted); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+.bundle { fill: var(--wf); }
+.bubble { background: var(--wf); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .bundle { display: none; } }
+@media (max-width: 640px) {
+  .strip .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .strip .stat:nth-child(2) { border-right: 0; }
+  .strip .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+}
+
+/* ---- case 02 extras ---- */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.step .n { width: 2rem; height: 2rem; border-radius: 50%; background: var(--wf); color: #fff; display: grid; place-items: center; font-family: var(--font-mono); font-weight: 600; font-size: .85rem; }
+.step h3 { font-size: 1rem; }
+.step p { font-size: .9rem; color: var(--muted); }
+.made { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.made article { background-color: var(--canvas); background-image: radial-gradient(var(--canvas-dot) 1.2px, transparent 1.3px); background-size: 18px 18px; color: var(--canvas-ink); border-radius: 14px; padding: 20px; display: grid; gap: 8px; align-content: start; }
+.made .kind { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--wf); font-weight: 600; }
+.made h3 { color: var(--canvas-ink); font-size: 1.1rem; }
+.made p { color: var(--canvas-muted); font-size: .92rem; }
+.made .len { font-family: var(--font-mono); font-size: .8rem; color: var(--canvas-ink); }
+.finds { display: grid; gap: 12px; }
+.find { display: grid; grid-template-columns: 9.5rem 1fr; gap: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.find .seg { display: grid; gap: 2px; align-content: start; font-size: .82rem; color: var(--muted); }
+.find .seg b { font-family: var(--font-mono); font-size: .85rem; color: var(--ink); }
+.find ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.find li { display: grid; grid-template-columns: 8.2rem minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.find li .tagp { justify-self: start; }
+.tagp { flex: none; font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; }
+.tagp.tech { background: var(--warn-soft); color: var(--warn); }
+.tagp.ux { background: var(--accent-soft); color: var(--navy); }
+.learn { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.learn article { padding: 18px 20px; border-top: 3px solid var(--wf); background: var(--surface); border-radius: 0 0 12px 12px; display: grid; gap: 6px; align-content: start; }
+.learn h3 { font-size: 1rem; }
+.learn p { font-size: .92rem; color: var(--muted); }
+@media (max-width: 760px) {
+  .steps, .made, .learn { grid-template-columns: 1fr; }
+  .find { grid-template-columns: 1fr; gap: 10px; }
+}
+
+/* ---- case 03 extras ---- */
+.types { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.types article { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.types .kind { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--wf); font-weight: 600; }
+.types h3 { font-size: 1.15rem; }
+.types p { font-size: .95rem; color: var(--muted); }
+.rule { font-size: .95rem; background: var(--accent-soft); color: var(--navy); border-radius: 10px; padding: 14px 18px; font-weight: 600; max-width: none; }
+.sla { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.sla div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: grid; gap: 2px; min-width: 0; }
+.sla .lvl { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+.sla .lvl.hi { color: var(--warn); } .sla .lvl.md { color: var(--accent); } .sla .lvl.lo { color: var(--ok); }
+.sla b { font-family: var(--font-display); font-size: 1.6rem; color: var(--navy); line-height: 1.2; }
+.sla span { font-size: .85rem; color: var(--muted); }
+.mock { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.mock .bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: .92rem; }
+.mock .bar .dotx { width: 9px; height: 9px; border-radius: 50%; background: var(--wf); }
+.mock .bar small { margin-left: auto; font-family: var(--font-mono); font-size: .72rem; color: var(--muted); font-weight: 400; }
+.mock ul { list-style: none; margin: 0; padding: 0; }
+.mock li { display: grid; grid-template-columns: 2.2rem minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.mock li:last-child { border-bottom: 0; }
+.av { width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .8rem; background: var(--accent-soft); color: var(--navy); }
+.mock .who { display: grid; min-width: 0; }
+.mock .who b { font-size: .92rem; }
+.mock .who span { font-size: .8rem; color: var(--muted); }
+.st { font-size: .72rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+.st.ok { background: var(--ok-soft); color: var(--ok); }
+.st.wait { background: var(--wf-soft); color: var(--wf); }
+.st.fix { background: var(--warn-soft); color: var(--warn); }
+.mock .foot { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px 16px; background: var(--bg); }
+.mock .foot span { font-size: .8rem; font-weight: 600; color: var(--accent); border: 1px solid var(--line); background: var(--surface); padding: 5px 12px; border-radius: 99px; }
+.mockwrap { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 20px; align-items: start; }
+.mockwrap .txt { display: grid; gap: 12px; }
+.mockwrap ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--muted); font-size: .95rem; }
+@media (max-width: 760px) {
+  .types, .sla, .mockwrap { grid-template-columns: 1fr; }
+}
+</style>
+<script>
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+(function () {
+  function top() { window.scrollTo(0, 0); }
+  top();
+  document.addEventListener('DOMContentLoaded', top);
+  window.addEventListener('load', function () { top(); setTimeout(top, 60); setTimeout(top, 250); });
+})();
+</script>
+</head>
+<body>
+
+<div class="hero-band gutter">
+<div class="inner">
+<header class="top">
+    <div class="me">
+      <a class="back" href="index.html">← Syarizan Aziz</a>
+      <span>Marketing Operations &amp; Automation</span>
+    </div>
+    <div class="links">
+      <span>Email <code>syarizanaziz99@gmail.com</code></span>
+      <a href="https://linkedin.com/in/syarizan-aziz" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </header>
+<div class="eyebrow">Case study 03 · SOP writing</div>
+    <h1>Making document approvals in Workfront <em>easy to follow.</em></h1>
+    <p class="lede">A client was moving its marketing team onto Adobe Workfront. Getting content signed off now meant choosing the right approval type, due date and approvers inside a new tool. I wrote the step-by-step guide that walked users through it, from uploading a file to chasing a late approver.</p>
+    <dl class="meta">
+      <div><dt>My role</dt><dd>Wrote the guide &amp; captured the steps</dd></div>
+      <div><dt>Audience</dt><dd>Marketers, writers &amp; designers</dd></div>
+      <div><dt>Tools</dt><dd>Adobe Workfront, Scribe</dd></div>
+      <div><dt>Format</dt><dd>Interactive click-by-click guide</dd></div>
+    </dl>
+</div>
+</div>
+<div class="strip gutter"><div class="inner"><div class="stats">
+      <div class="stat"><b>24</b><span>guided steps</span></div>
+      <div class="stat"><b>2</b><span>approval types</span></div>
+      <div class="stat"><b>3</b><span>urgency levels</span></div>
+      <div class="stat"><b>8</b><span>approver routes</span></div>
+    </div></div></div>
+<div class="wrap gutter">
+<div class="inner">
+
+  <section>
+    <h2>The problem</h2>
+    <p>Workfront was rolled out to the client in stages over several months. People who used to send files around by email now had to set up approvals in the tool themselves. Each request raised the same questions: which kind of approval do I need, how much time do approvers get, and who should approve this?</p>
+    <p>The answers depended on the type of work, how urgent it was and which industry it was for. Some rules were also still being decided. Without one clear guide, it was easy to send an approval to the wrong people or leave it with no due date.</p>
+  </section>
+
+  <section>
+    <h2>The approval flow <small>redrawn</small></h2>
+    <div class="diagram">
+      <svg viewBox="0 0 900 250" role="img" aria-label="Approval flow: upload file to review folder, proofing approval for creative work, document approval, approvers notified, approved or needs work, tracked on homepage widget.">
+        <path class="wire" d="M118 125 H198"/>
+        <path class="wire" d="M262 125 C300 125 300 60 340 60"/>
+        <path class="wire" d="M262 125 C300 125 300 190 340 190"/>
+        <path class="wire" d="M404 60 C440 60 440 125 478 125"/>
+        <path class="wire" d="M404 190 C440 190 440 125 478 125"/>
+        <path class="wire" d="M542 125 H620"/>
+        <path class="wire" d="M684 125 C716 125 716 70 752 70"/>
+        <path class="wire" d="M684 125 C716 125 716 180 752 180"/>
+        <circle cx="86" cy="125" r="32" fill="var(--wf)"/>
+        <circle cx="230" cy="125" r="32" fill="none" stroke="var(--canvas-muted)" stroke-width="2"/>
+        <circle cx="372" cy="60" r="30" fill="#2E6DA4"/>
+        <circle cx="372" cy="190" r="30" fill="#2E6DA4" opacity=".55"/>
+        <circle cx="510" cy="125" r="32" fill="#2E6DA4"/>
+        <circle cx="652" cy="125" r="32" fill="#2E6DA4"/>
+        <circle cx="780" cy="70" r="28" fill="var(--live)"/>
+        <circle cx="780" cy="180" r="28" fill="#B4471F"/>
+        <g font-family="JetBrains Mono, monospace" font-size="11" fill="#fff" text-anchor="middle" font-weight="600">
+          <text x="86" y="129">FILE</text><text x="230" y="129" fill="var(--canvas-ink)">TYPE?</text><text x="372" y="64">PROOF</text><text x="372" y="194">SKIP</text><text x="510" y="129">DOC</text><text x="652" y="129">NOTIFY</text><text x="780" y="75" font-size="16">✓</text><text x="780" y="185" font-size="14">↺</text>
+        </g>
+        <g text-anchor="middle">
+          <text class="lbl" x="86" y="178">Upload</text><text class="sub" x="86" y="194">to review folder</text>
+          <text class="lbl" x="230" y="178">Check work type</text><text class="sub" x="230" y="194">creative or copy?</text>
+          <text class="lbl" x="372" y="18">Proofing approval</text><text class="sub" x="372" y="34">creative work only</text>
+          <text class="sub" x="372" y="240">copy skips proofing</text>
+          <text class="lbl" x="510" y="178">Document approval</text><text class="sub" x="510" y="194">final sign-off</text>
+          <text class="lbl" x="652" y="178">Approvers notified</text><text class="sub" x="652" y="194">Workfront + email</text>
+          <text class="lbl" x="840" y="38" text-anchor="end">Approved</text>
+          <text class="lbl" x="845" y="230" text-anchor="end">Needs work</text>
+        </g>
+      </svg>
+    </div>
+    <p class="cap">A simplified view of the flow the guide walks through. Redrawn, not a screenshot.</p>
+  </section>
+
+  <section>
+    <h2>Step 1: pick the right approval</h2>
+    <p>The guide opens with this choice, before any clicking starts.</p>
+    <div class="types">
+      <article>
+        <span class="kind">Proofing approval</span>
+        <h3>“Does this look right?”</h3>
+        <p>For reviewing creative and visual work while it can still change. Approvers leave feedback on the file itself.</p>
+      </article>
+      <article>
+        <span class="kind">Document approval</span>
+        <h3>“Is this final?”</h3>
+        <p>For the final sign-off. Once it is approved, nothing else should change.</p>
+      </article>
+    </div>
+    <p class="rule">The rule: creative work gets a proofing approval first, then a document approval. Copy and writing go straight to document approval.</p>
+  </section>
+
+  <section>
+    <h2>Step 2: set a due date by urgency</h2>
+    <p>Instead of leaving due dates to each person, the guide gave one simple rule based on the request’s priority.</p>
+    <div class="sla">
+      <div><span class="lvl hi">Rush · High / Urgent</span><b>1 day</b><span>business day to approve</span></div>
+      <div><span class="lvl md">Normal</span><b>2–3 days</b><span>business days to approve</span></div>
+      <div><span class="lvl lo">Low</span><b>5 days</b><span>business days to approve</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Step 3: route to the right approvers</h2>
+    <p>Approvers depend on which industry the content is for. Healthcare has extra checks, so the guide tells users to read one field in the request first. Roles are shown below; the real guide listed names.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Industry</th><th>Check first</th><th>Who approves</th></tr></thead>
+        <tbody>
+          <tr><td>General (all industries)</td><td>–</td><td>Industry marketing team</td></tr>
+          <tr><td>Government &amp; Education</td><td>–</td><td>Public sector marketing lead</td></tr>
+          <tr><td>Financial Services</td><td>–</td><td>Financial services marketing lead</td></tr>
+          <tr><td>Insurance</td><td>–</td><td>Insurance marketing lead</td></tr>
+          <tr><td>Cross-industry</td><td>–</td><td>Cross-industry marketing lead</td></tr>
+          <tr><td>Healthcare · Product line A</td><td>Healthcare scenario field</td><td>Product marketing + product manager + regulatory</td></tr>
+          <tr><td>Healthcare · Product line B</td><td>Healthcare scenario field</td><td>Product marketing + product manager + regulatory</td></tr>
+          <tr><td>Healthcare · Non-medical products</td><td>Healthcare scenario field</td><td>Product marketing + product manager</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap">Illustrative. Industry groups simplified, product names and people removed.</p>
+  </section>
+
+  <section>
+    <h2>Step 4: track it and chase it</h2>
+    <div class="mockwrap">
+      <div class="mock" aria-label="Redrawn approval panel">
+        <div class="bar"><span class="dotx"></span>Document approval<small>due in 2 days</small></div>
+        <ul>
+          <li><span class="av">IN</span><span class="who"><b>Approval Team · Insurance</b><span>any 1 member can approve</span></span><span class="st ok">Approved</span></li>
+          <li><span class="av">PM</span><span class="who"><b>Product Manager</b><span>required</span></span><span class="st wait">Pending</span></li>
+          <li><span class="av">RG</span><span class="who"><b>Regulatory</b><span>required</span></span><span class="st fix">Needs work</span></li>
+        </ul>
+        <div class="foot"><span>Pending approvals</span><span>Remind undecided participants</span></div>
+      </div>
+      <div class="txt">
+        <p>The last part of the guide covers what happens after you hit send:</p>
+        <ul class="plain">
+          <li>Approvers and the requester get Workfront and email alerts at each status change.</li>
+          <li>Approvers leave comments in the document’s Updates section.</li>
+          <li>A homepage widget shows every approval you created.</li>
+          <li>One click sends a reminder to anyone who hasn’t decided.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="cap">Mock panel with made-up data, redrawn to show the idea.</p>
+  </section>
+
+  <section>
+    <h2>How I wrote it</h2>
+    <div class="dec">
+      <article><h3>Start with the decision, not the clicks</h3><p>Picking the wrong approval type is the easiest mistake to make. So the guide explains proofing vs document approval first, then shows where to click.</p></article>
+      <article><h3>Turn rules into lookups</h3><p>Due dates and approvers became short lists by urgency and industry, so users could find their answer in seconds instead of asking someone.</p></article>
+      <article><h3>Explain what the tool does for you</h3><p>Assigning an <code>Approval Team</code> means any one member can approve. Assigning a template means everyone in it must approve. Spelling this out tells users how many sign-offs to wait for.</p></article>
+      <article><h3>Be honest about what is not decided yet</h3><p>The rollout was still in progress. Instead of guessing, the guide flagged what to ignore for now (approval templates) and which approvers were still being confirmed.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>What I took away</h2>
+    <div class="learn">
+      <article><h3>A good SOP answers “which one?”</h3><p>Clicks are easy to copy. Knowing which option to pick is where people need help.</p></article>
+      <article><h3>Tables beat paragraphs</h3><p>Rules that depend on urgency or industry are faster to read as a lookup than as text.</p></article>
+      <article><h3>Docs change with the rollout</h3><p>A tool rollout keeps moving, so the guide was written to be updated as new rules were confirmed.</p></article>
+    </div>
+  </section>
+
+  <p class="note">Approval rules were set by the client’s team. The guide, its structure and the step capture are my own work. Client, product and people names have been removed, and all visuals here are redrawn with made-up data.</p>
+
+  <footer>
+    <span>Syarizan Aziz · Marketing Operations &amp; Automation</span>
+    <a href="index.html">Back to all work</a>
+  </footer>
+</div>
+</div>
+
+</body>
+</html>
