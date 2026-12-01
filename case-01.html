@@ -219,7 +219,7 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
   </header>
 <div class="eyebrow">Case study 01 · Adobe Workfront Fusion</div>
     <h1>Turning marketing requests into ready-to-run projects, <em>automatically.</em></h1>
-    <p class="lede">A set of Adobe Workfront Fusion scenarios that replaced daily manual project setup for a US enterprise marketing team. Every new request now becomes a project with the right brief form and task template attached.</p>
+    <p class="lede">Adobe Workfront Fusion scenarios that set up projects automatically for a US enterprise marketing team. Each new request becomes a project with the right brief form and task template.</p>
     <dl class="meta">
       <div><dt>My role</dt><dd>Built and documented</dd></div>
       <div><dt>Client</dt><dd>US enterprise software company</dd></div>
@@ -239,23 +239,23 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
 
   <section>
     <h2>The problem</h2>
-    <p>The marketing team submits intake requests in Adobe Workfront for emails, webinars, digital ads, videos, web pages and more. Each request had to be converted into a project by hand, then given the right brief form and task template for its type.</p>
+    <p>The marketing team sends requests in Workfront for emails, webinars, ads, videos, web pages and more. Each one had to be turned into a project by hand, with the right brief form and task template.</p>
     <div class="ba">
       <div class="before">
         <h3>Before</h3>
         <ul>
-          <li>Repetitive conversion work every single day.</li>
-          <li>On busy days, requests with later due dates were pushed back so urgent ones could go first.</li>
-          <li>Stakeholders waited for their project to be set up.</li>
+          <li>The same manual setup, every day.</li>
+          <li>On busy days, less urgent requests had to wait.</li>
+          <li>Requesters waited for their project to be ready.</li>
           <li>Picking the wrong form or template meant rework later.</li>
         </ul>
       </div>
       <div class="after">
         <h3>After</h3>
         <ul>
-          <li>Requests convert into projects automatically as they come in.</li>
-          <li>The correct brief form and template are attached for each request type.</li>
-          <li>Project managers only review the project and adjust what is needed.</li>
+          <li>Requests become projects automatically.</li>
+          <li>The right form and template are added for each request type.</li>
+          <li>Project managers just review and adjust.</li>
           <li>No request is missed. The team only steps in when an error is flagged.</li>
         </ul>
       </div>
@@ -346,27 +346,27 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
       <article>
         <div class="bubble">1</div>
         <h3>Auto Convert Requests to Projects</h3><span class="pill live">Live</span>
-        <p>The main flow. Converts each new request into a project, routes it down one of three paths by request queue, attaches the matching brief form and template, links the project back to the request and notifies the team.</p>
+        <p>The main flow. Turns each new request into a project, sends it down one of 3 paths, adds the right form and template, and notifies the team.</p>
       </article>
       <article>
         <div class="bubble">2</div>
         <h3>Attach Additional Templates</h3><span class="pill live">Live</span>
-        <p>Lets a project manager add more work to a live project. They pick extra request types and set one field to Yes. Fusion appends the matching templates without touching the existing tasks.</p>
+        <p>Lets a project manager add more work to a live project. They pick the extra request types, and Fusion adds the templates without changing existing tasks.</p>
       </article>
       <article>
         <div class="bubble">3</div>
         <h3>Attach Activation Plan Templates</h3><span class="pill live">Live</span>
-        <p>When a project has an activation plan, Fusion loops through every selected channel (paid social, email nurture, events and more), attaches each template, and posts one combined update instead of many.</p>
+        <p>For projects with an activation plan, Fusion adds a template for each chosen channel (paid social, email nurture, events and more). Then it posts one update instead of many.</p>
       </article>
       <article>
         <div class="bubble">4</div>
         <h3>Sync Late Documents to Projects</h3><span class="pill live">Live</span>
-        <p>Files uploaded to a request after it became a project are copied into the project automatically, and the project owner is tagged with a link. No late assets get missed.</p>
+        <p>Files added to a request after it became a project are copied over automatically. The project owner gets tagged, so no late files are missed.</p>
       </article>
       <article>
         <div class="bubble">5</div>
         <h3>Request Routing and Assignment (v1)</h3><span class="pill retired">Retired</span>
-        <p>The earlier version. It assigned people by request type and used a Data Store check so no request was processed twice. It was replaced by the conversion flow above, which handles the same job in one place.</p>
+        <p>The first version. It assigned people by request type and made sure no request ran twice. Scenario 1 later replaced it.</p>
       </article>
     </div>
   </section>
@@ -376,19 +376,19 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
     <div class="dec">
       <article>
         <h3>Keep the mapping in a table, not inside the scenario</h3>
-        <p>Each request type points to its brief form and task template in a Fusion Data Store. When the team adds a new request type or changes a template, they update one row. Nobody has to edit the scenario logic.</p>
+        <p>Each request type is linked to its form and template in a Fusion Data Store. To add a type or change a template, the team edits one row, not the scenario.</p>
       </article>
       <article>
         <h3>Fail safely instead of stopping</h3>
-        <p>If a mapped template has been deleted, Fusion creates an issue on the project, assigns it to the project owner and tags the team with the template name. The rest of the run continues. Known harmless errors, like a form that is already attached, are ignored. Repeated unexpected failures still stop the scenario after <code>maxErrors: 3</code>.</p>
+        <p>If a template is missing, Fusion logs an issue, tags the project owner and keeps going. Harmless errors are skipped. If real errors keep happening, the scenario stops after <code>maxErrors: 3</code>.</p>
       </article>
       <article>
         <h3>Handle the exceptions in their own path</h3>
-        <p>Website fixes, asset removals and translations each get their own path with a fixed template. A narrow override covers one request type from specific senders who need a different template. The common case stays simple.</p>
+        <p>Website fixes, asset removals and translations each get their own path and fixed template. One small rule handles a special case for specific senders. The main path stays simple.</p>
       </article>
       <article>
         <h3>Write it down for handover</h3>
-        <p>I documented every scenario with its purpose, a module-by-module breakdown and its error handling, plus a mapping sheet and a flow diagram. The team can maintain it without me.</p>
+        <p>I documented each scenario: its purpose, every module and its error handling. I also made a mapping sheet and a flow diagram, so the team can run it without me.</p>
       </article>
     </div>
   </section>
