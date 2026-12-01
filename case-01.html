@@ -211,6 +211,15 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .to-top { background: #2E6DA4; } }
 :root[data-theme="dark"] .to-top { background: #2E6DA4; }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+
+/* ---- header pills ---- */
+.hero-band a.me { text-decoration: none; color: var(--canvas-ink); }
+.hero-band a.me span { color: var(--canvas-muted); }
+.hero-band a.me:hover b { color: var(--wf); }
+.hero-band .links { gap: 8px; align-items: center; }
+.hero-band .links a.pill { display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--canvas-muted); color: var(--canvas-ink); font-weight: 700; font-size: .85rem; text-decoration: none; line-height: 1.2; transition: border-color .2s, color .2s; }
+.hero-band .links a.pill:hover, .hero-band .links a.pill:focus-visible { border-color: var(--wf); color: var(--wf); }
+@media (max-width: 560px) { .hero-band .links a.pill { padding: 7px 13px; font-size: .8rem; } }
 </style>
 </head>
 <body>
@@ -218,14 +227,15 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
 <div class="hero-band gutter">
 <div class="inner">
 <header class="top">
-    <div class="me">
-      <a class="back" href="index.html">← Syarizan Aziz</a>
+    <a class="me" href="index.html">
+      <b>Syarizan Aziz</b>
       <span>Marketing Operations &amp; Automation</span>
-    </div>
-    <div class="links">
-      <span>Email <code>syarizanaziz99@gmail.com</code></span>
-      <a href="https://linkedin.com/in/syarizan-aziz" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
+    </a>
+    <nav class="links" aria-label="Page links">
+      <a class="pill" href="index.html">← All work</a>
+      <a class="pill" href="mailto:syarizanaziz99@gmail.com">Email</a>
+      <a class="pill" href="https://linkedin.com/in/syarizan-aziz" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </nav>
   </header>
 <div class="eyebrow">Case study 01 · Adobe Workfront Fusion</div>
     <h1>Turning marketing requests into ready-to-run projects, <em>automatically.</em></h1>
