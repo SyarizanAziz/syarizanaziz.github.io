@@ -314,7 +314,8 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
   <section>
     <h2>The approval flow <small>redrawn</small></h2>
     <div class="diagram">
-      <svg viewBox="0 0 900 250" role="img" aria-label="Approval flow: upload file to review folder, proofing approval for creative work, document approval, approvers notified, approved or needs work, tracked on homepage widget.">
+      <svg viewBox="0 0 900 275" role="img" aria-label="Approval flow: upload file to review folder, proofing approval for creative work, document approval, approvers notified, approved or needs work, tracked on homepage widget.">
+        <g transform="translate(0,22)">
         <path class="wire" d="M118 125 H198"/>
         <path class="wire" d="M262 125 C300 125 300 60 340 60"/>
         <path class="wire" d="M262 125 C300 125 300 190 340 190"/>
@@ -337,20 +338,20 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
         <g text-anchor="middle">
           <text class="lbl" x="86" y="178">Upload</text><text class="sub" x="86" y="194">to review folder</text>
           <text class="lbl" x="230" y="178">Check work type</text><text class="sub" x="230" y="194">creative or copy?</text>
-          <text class="lbl" x="372" y="18">Proofing approval</text><text class="sub" x="372" y="34">creative work only</text>
+          <text class="lbl" x="372" y="-2">Proofing approval</text><text class="sub" x="372" y="14">creative work only</text>
           <text class="sub" x="372" y="240">copy skips proofing</text>
           <text class="lbl" x="510" y="178">Document approval</text><text class="sub" x="510" y="194">final sign-off</text>
           <text class="lbl" x="652" y="178">Approvers notified</text><text class="sub" x="652" y="194">Workfront + email</text>
-          <text class="lbl" x="840" y="38" text-anchor="end">Approved</text>
-          <text class="lbl" x="845" y="230" text-anchor="end">Needs work</text>
+          <text class="lbl" x="780" y="30">Approved</text>
+          <text class="lbl" x="780" y="230">Needs work</text>
+        </g>
         </g>
       </svg>
     </div>
-    <p class="cap">A simplified view of the flow the guide walks through. Redrawn, not a screenshot.</p>
   </section>
 
   <section>
-    <h2>Step 1: pick the right approval</h2>
+    <h2>Step 1: Pick the right approval</h2>
     <p>The guide opens with this choice, before any clicking starts.</p>
     <div class="types">
       <article>
@@ -368,7 +369,7 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
   </section>
 
   <section>
-    <h2>Step 2: set a due date by urgency</h2>
+    <h2>Step 2: Set a due date by urgency</h2>
     <p>Instead of leaving due dates to each person, the guide gave one simple rule based on the request’s priority.</p>
     <div class="sla">
       <div><span class="lvl hi">Rush · High / Urgent</span><b>1 day</b><span>business day to approve</span></div>
@@ -378,7 +379,7 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
   </section>
 
   <section>
-    <h2>Step 3: route to the right approvers</h2>
+    <h2>Step 3: Route to the right approvers</h2>
     <p>Approvers depend on which industry the content is for. Healthcare has extra checks, so the guide tells users to read one field in the request first. Roles are shown below; the real guide listed names.</p>
     <div class="tbl">
       <table>
@@ -399,7 +400,7 @@ try { history.scrollRestoration = 'manual'; } catch (e) {}
   </section>
 
   <section>
-    <h2>Step 4: track it and chase it</h2>
+    <h2>Step 4: Track it and chase it</h2>
     <div class="mockwrap">
       <div class="mock" aria-label="Redrawn approval panel">
         <div class="bar"><span class="dotx"></span>Document approval<small>due in 2 days</small></div>
