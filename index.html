@@ -234,6 +234,9 @@ footer { padding-block: 0 40px; color: var(--muted); font-size: .85rem; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .to-top { background: #2E6DA4; } }
 :root[data-theme="dark"] .to-top { background: #2E6DA4; }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
+#work { scroll-margin-top: 24px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -252,7 +255,7 @@ footer { padding-block: 0 40px; color: var(--muted); font-size: .85rem; }
         <div class="role">Marketing Operations &amp; Automation Specialist</div>
         <p class="lead">I build workflows and automations that save marketing teams time. 4 years with US enterprise clients, using Adobe Workfront, Workfront Fusion and email platforms.</p>
         <div class="actions">
-          <a class="btn primary" href="case-01.html">See my work →</a>
+          <a class="btn primary" href="#work">See my work ↓</a>
           <a class="btn ghost" href="Syarizan_Aziz_Resume.pdf" download>Download resume ↓</a>
           <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
@@ -320,7 +323,7 @@ footer { padding-block: 0 40px; color: var(--muted); font-size: .85rem; }
 <main class="gutter">
   <div class="inner">
 
-    <section>
+    <section id="work">
       <div class="sec-head">
         <span class="mono">Selected work</span>
         <h2>Case studies</h2>
